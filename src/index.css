@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cl-bg: #060807;
+    --cl-panel: #0c0f0d;
+    --cl-panel-2: #111512;
+    --cl-line: #1e2620;
+    --cl-line-bright: #33413a;
+    --cl-text: #d8e4dc;
+    --cl-dim: #6b7a70;
+    --cl-acid: #b8ff2e;
+    --cl-amber: #ffb020;
+    --cl-red: #ff4b3a;
+    --cl-cyan: #37e5c8;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--cl-bg);
+    color: var(--cl-text);
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: var(--cl-acid);
+    color: #060807;
+  }
+}
+
+@layer components {
+  .cl-panel {
+    background: var(--cl-panel);
+    border: 1px solid var(--cl-line);
+  }
+
+  .cl-hairline {
+    border-color: var(--cl-line);
+  }
+
+  .cl-btn-primary {
+    background: var(--cl-acid);
+    color: #0a0f06;
+    border: 1px solid var(--cl-acid);
+    transition: filter 0.12s ease, transform 0.08s ease;
+  }
+  .cl-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  .cl-btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .cl-btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .cl-btn-ghost {
+    background: transparent;
+    color: var(--cl-text);
+    border: 1px solid var(--cl-line-bright);
+    transition: border-color 0.12s ease, color 0.12s ease;
+  }
+  .cl-btn-ghost:hover:not(:disabled) {
+    border-color: var(--cl-acid);
+    color: var(--cl-acid);
+  }
+  .cl-btn-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .cl-input {
+    background: var(--cl-panel-2);
+    border: 1px solid var(--cl-line);
+    color: var(--cl-text);
+    outline: none;
+    transition: border-color 0.12s ease;
+  }
+  .cl-input:focus {
+    border-color: var(--cl-acid);
+  }
+
+  .cl-tag-pass {
+    color: var(--cl-acid);
+    border: 1px solid var(--cl-acid);
+  }
+  .cl-tag-fail {
+    color: var(--cl-red);
+    border: 1px solid var(--cl-red);
+  }
+
+  .cl-scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.05) 3px,
+      transparent 4px
+    );
+  }
+}
